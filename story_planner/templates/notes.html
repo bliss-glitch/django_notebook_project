@@ -1,15 +1,15 @@
 <html>
 <head>
 	<title>
-		Welcome to All Notes
+		ThinkNote | Welcome
 	</title>
 </head>
 <body>
-	<button> Create Note </button>
-	<header> All notes: </header>
+	<h1> See a list of all notes: </h1>
 	<br></br>
 	{% for note in notes %}
-		note
+		<h3> {{ note.title }} </h3>
+		<p> {{ note.body }} </p>
 	{% endfor %}
 </body>
 </html>
