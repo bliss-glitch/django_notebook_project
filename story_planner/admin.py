@@ -13,7 +13,7 @@ class UserAdmin(admin.ModelAdmin):
 
 @admin.register(Note)
 class NoteAdmin(admin.ModelAdmin):
-    list_display = ['author', 'title', 'body', 'next_note_preview']
+    list_display = ['id', 'index', 'author', 'title', 'body', 'next_note_preview']
     list_filter = ['author']
     search_fields = ['title', 'body', 'author']
 

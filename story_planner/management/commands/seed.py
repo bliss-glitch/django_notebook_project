@@ -148,12 +148,13 @@ class Command(BaseCommand):
     def create_note(self, data):
         """
         """
-        Note.objects.create(
+        note = Note(
             author=data['author'],
             title=data['title'],
             body=data['body'],
             next_note=data['next_note']
         )
+        note.save_with_order()
 
 
 

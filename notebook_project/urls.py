@@ -20,5 +20,8 @@ from story_planner import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('notes', views.notes, name='notes'),
+    path('notes', views.list_notes, name='notes'),
+    path('note/id/<int:note_id>', views.get_note_by_id, name='get_note_id'),
+    path('note/index/<int:note_index>', views.get_note_by_index, name='get_note_index'),
+    path('swap_notes', views.swap_notes, name='swap_notes'),
 ]
