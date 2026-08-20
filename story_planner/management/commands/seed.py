@@ -18,8 +18,8 @@ class Command(BaseCommand):
     """
     """
 
-    USER_COUNT = 10
-    NOTE_COUNT = 10
+    USER_COUNT = 5
+    NOTE_COUNT = 20
 
     DEFAULT_PASSWORD = 'Password123'
     help = 'Seeds the database with sample data'

@@ -1,0 +1,17 @@
+<html>
+<head>
+	<title>
+		ThinkNote | Scenes
+	</title>
+</head>
+<body>
+	<h1> See a list of all scenes: </h1>
+	{% if error %} <p> {{ error }} </p> {% endif %}
+	<br></br>
+	{% for scene in scenes %}
+		<h3> {{ scene.title }} </h3>
+		<p> {{ scene.description }} </p>
+		{% if scene.script %} <p> {{ scene.description }} </p> {% endif %}
+	{% endfor %}
+</body>
+</html>

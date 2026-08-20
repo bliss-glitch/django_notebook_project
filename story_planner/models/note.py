@@ -6,7 +6,7 @@ class Note(models.Model):
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name='story_planner',
+        related_name='notes',
         blank=True,
         null=True
     )
@@ -14,8 +14,8 @@ class Note(models.Model):
     body = models.CharField(max_length=500, blank=False, null=False)
     next_note = models.OneToOneField(
         'self',
-        on_delete=models.RESTRICT,
-        related_name='story_planner',
+        on_delete=models.CASCADE,
+        related_name='connected_to',
         blank=True,
         null=True,
     )

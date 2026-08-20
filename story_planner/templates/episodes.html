@@ -1,0 +1,16 @@
+<html>
+<head>
+	<title>
+		ThinkNote | Episode
+	</title>
+</head>
+<body>
+	<h1> See a list of all episode: </h1>
+	{% if error %} <p> {{ error }} </p> {% endif %}
+	<br></br>
+	{% for episode in episodes %}
+		<h3> {{ episode.title }} </h3>
+		<p> {{ episode.description }} </p>
+	{% endfor %}
+</body>
+</html>
