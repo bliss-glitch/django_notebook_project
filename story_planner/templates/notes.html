@@ -8,8 +8,10 @@
 	<h1> See a list of all notes: </h1>
 	<br></br>
 	{% for note in notes %}
-		<h3> {{ note.title }} </h3>
-		<p> {{ note.body }} </p>
+		<div id="note_box">
+			<h3> {{ note.title }} </h3>
+			<a href="{% url 'get_note_id' note_id=note.pk %}" style="text-decoration:none; color:black"> {{note.body }} </a>
+		</div>
 	{% endfor %}
 </body>
 </html>

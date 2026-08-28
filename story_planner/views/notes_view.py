@@ -1,9 +1,11 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.shortcuts import render, reverse
+from django.http import HttpResponse, HttpResponseRedirect
 from story_planner.models import Note, Scene, Episode
+from story_planner.forms import NoteForm
+from story_planner.helpers import create_notes
 
 def list_notes(request):
-    context = {"notes": Note.objects.all()}
+    context = {"notes": Note.objects.filter(author=request.user).order_by('index')}
     return render(request, "notes.html", context)
 
 def get_note_by_id(request, note_id):
@@ -60,3 +62,23 @@ def convert_note_to_episode(request):
         context["error"] = e
     
     return render(request, "episodes.html", context)
+
+def create_note(request):
+    if request.method == "POST":
+        form = NoteForm(request.POST)
+        if form.is_valid():
+            n_form = {
+                'title': form.cleaned_data['title'],
+                'author': request.user,
+                'body': form.cleaned_data['body']}
+            success = create_notes(n_form)
+            if success:
+                return HttpResponseRedirect(reverse("list_notes"))
+            else:
+                form.add_error(None, "It is not possible to save this note to the database - Failed save.")
+                return render(request, "create_note.html", {'form': form})
+        else:
+            form.add_error(None, "It is not possible to save this note to the database - Invalid.")
+            return render(request, "create_note.html", {'form': form})
+    
+    return render(request, "create_note.html", {'form': NoteForm()})

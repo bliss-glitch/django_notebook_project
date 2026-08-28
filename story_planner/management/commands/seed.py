@@ -133,6 +133,8 @@ class Command(BaseCommand):
         author = random.choice(self.users)
         title = self.faker.sentence(nb_words=4)
         body = self.faker.sentence(nb_words=40)
+        #Should probably change this to only link next note 
+        #to one of this user
         next_note = random.choice(list(Note.objects.all()) + [None, None]) if Note.objects.count() > 0 else None
         self.try_create_note({'title': title, 'body': body, 'author': author, 'next_note': next_note})
 

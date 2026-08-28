@@ -1,0 +1,15 @@
+<html>
+    <head>
+        <title> 
+            ThinkNote | Create Episode
+        </title>
+    </head>
+    <body>
+        <h1>New Episode</h1>
+        <form action="{% url 'create_episode' %}" method="post">
+            {% csrf_token %}
+            {{ form }}
+            <input type="submit" value="Submit">
+        </form>
+    </body>
+</html>

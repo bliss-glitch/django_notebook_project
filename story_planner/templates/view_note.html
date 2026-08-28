@@ -13,8 +13,8 @@
     <h4> Index: {{ note.index }} </h4>
     {% if note.next_note %}
         <br></br>
-        <h3> Next Note: </h3>
-        <p> {{note.next_note }} </p>
+        <h3> Next Note ({{ note.next_note.pk }}): </h3>
+        <a href="{% url 'get_note_id' note_id=note.next_note.pk %}" style="text-decoration:none; color:black"> {{note.next_note }} </a>
     {% endif %}
 </body>
 </html>

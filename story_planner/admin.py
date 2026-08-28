@@ -20,3 +20,18 @@ class NoteAdmin(admin.ModelAdmin):
     def next_note_preview(self, obj):
         return str(obj.next_note)[:50] + '...' if len(str(obj.next_note)) > 50 else obj.next_note
     next_note_preview.short_description = 'next note'
+
+@admin.register(Episode)
+class NoteAdmin(admin.ModelAdmin):
+    list_display = ['title', 'description']
+    search_fields = ['title', 'description']
+
+@admin.register(Scene)
+class NoteAdmin(admin.ModelAdmin):
+    list_display = ['title', 'description', 'script']
+    search_fields = ['title', 'description']
+
+@admin.register(EpisodeScene)
+class NoteAdmin(admin.ModelAdmin):
+    list_display = ['episode', 'scene', 'scene_number']
+    search_fields = ['episode', 'scene', 'scene_number']

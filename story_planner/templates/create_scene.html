@@ -1,0 +1,15 @@
+<html>
+    <head>
+        <title> 
+            ThinkNote | Create Scene
+        </title>
+    </head>
+    <body>
+        <h1>New Scene</h1>
+        <form action="{% url 'create_scene' %}" method="post">
+            {% csrf_token %}
+            {{ form }}
+            <input type="submit" value="Submit">
+        </form>
+    </body>
+</html>

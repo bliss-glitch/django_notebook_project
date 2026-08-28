@@ -11,7 +11,7 @@ class Note(models.Model):
         null=True
     )
     title = models.CharField(max_length=50, blank=True)
-    body = models.CharField(max_length=500, blank=False, null=False)
+    body = models.TextField(max_length=500, blank=False, null=False)
     next_note = models.OneToOneField(
         'self',
         on_delete=models.CASCADE,
@@ -21,7 +21,7 @@ class Note(models.Model):
     )
 
     def __str__(self):
-        return f"{self.title} \n {self.body}"
+        return f"{self.title}:: {self.body}"
 
     def save_with_order(self, *args, **kwargs):
         user_notes = Note.objects.filter(author=self.author)
